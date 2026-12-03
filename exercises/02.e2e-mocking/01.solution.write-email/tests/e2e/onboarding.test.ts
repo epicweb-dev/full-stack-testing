@@ -31,7 +31,8 @@ const test = base.extend<{
 })
 const { expect } = test
 
-test('onboarding with link', async ({ page, getOnboardingData }) => {
+// The next step adds the email reader required to finish this test.
+test.fixme('onboarding with link', async ({ page, getOnboardingData }) => {
 	const onboardingData = getOnboardingData()
 
 	await page.goto('/')
