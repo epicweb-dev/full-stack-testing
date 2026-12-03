@@ -53,6 +53,16 @@ speed on some of the tools and concepts we'll be covering:
 - [Common mistakes with React Testing Library](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)
 - [Common Testing Mistakes](https://kentcdodds.com/blog/common-testing-mistakes)
 
+## Solution tests
+
+Workshop CI runs every solution app. The solution runner uses Playwright for
+apps without a Vitest config and Vitest for the remaining apps. The
+email-writing solution marks only its unfinished onboarding test as `fixme`; the
+next lesson adds the email reader and runs the complete test.
+
+The Vitest 2.0.2 install patch keeps Node's abort and event constructors
+together in jsdom so Node's fetch and subprocess APIs can use their signals.
+
 ## System Requirements
 
 - [git][git] v2.18 or greater

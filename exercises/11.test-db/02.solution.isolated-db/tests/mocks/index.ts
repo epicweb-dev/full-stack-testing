@@ -16,12 +16,11 @@ export const server = setupServer(
 	...githubHandlers,
 )
 
-server.listen({ onUnhandledRequest: 'warn' })
-
-if (!process.env.VITEST_POOL_ID) {
+if (!process.env.VITEST) {
+	server.listen({ onUnhandledRequest: 'warn' })
 	console.info('🔶 Mock server installed')
-}
 
-closeWithGrace(() => {
-	server.close()
-})
+	closeWithGrace(() => {
+		server.close()
+	})
+}

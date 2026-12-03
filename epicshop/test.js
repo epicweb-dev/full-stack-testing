@@ -1,6 +1,6 @@
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { performance } from 'perf_hooks'
-import { fileURLToPath } from 'url'
 import {
 	getApps,
 	getAppDisplayName,
@@ -12,7 +12,23 @@ import pLimit from 'p-limit'
 
 const { prompt } = enquirer
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+function runTests(app, additionalArgs, options) {
+	const isPlaywrightOnly =
+		existsSync(path.join(app.fullPath, 'playwright.config.ts')) &&
+		!existsSync(path.join(app.fullPath, 'vitest.config.ts'))
+	const script = isPlaywrightOnly ? 'test:e2e:run' : 'test'
+	return execa('npm', ['run', script, '--silent', '--', ...additionalArgs], {
+		...options,
+		cwd: app.fullPath,
+		env: {
+			...process.env,
+			...(isPlaywrightOnly
+				? { NODE_ENV: 'production', OPEN_PLAYWRIGHT_REPORT: 'never' }
+				: { TESTING: 'true' }),
+			PORT: app.dev.portNumber,
+		},
+	})
+}
 
 function captureOutput() {
 	const output = []
@@ -150,14 +166,7 @@ async function main() {
 		console.log(`🚀 Running tests for ${app.relativePath}\n\n`)
 		const startTime = performance.now()
 		try {
-			await execa('npm', ['run', 'test', '--silent', '--', ...additionalArgs], {
-				cwd: app.fullPath,
-				stdio: 'inherit',
-				env: {
-					...process.env,
-					PORT: app.dev.portNumber,
-				},
-			})
+			await runTests(app, additionalArgs, { stdio: 'inherit' })
 			const duration = (performance.now() - startTime) / 1000
 			console.log(
 				`✅ Finished tests for ${app.relativePath} (${duration.toFixed(2)}s)`,
@@ -210,18 +219,7 @@ async function main() {
 				runningProcesses.set(app, output)
 				const startTime = performance.now()
 				try {
-					const subprocess = execa(
-						'npm',
-						['run', 'test', '--silent', '--', ...additionalArgs],
-						{
-							cwd: path.join(__dirname, '..', app.relativePath),
-							reject: false,
-							env: {
-								...process.env,
-								PORT: app.dev.portNumber,
-							},
-						},
-					)
+					const subprocess = runTests(app, additionalArgs, { reject: false })
 
 					subprocess.stdout.on('data', (chunk) => output.write(chunk, 'stdout'))
 					subprocess.stderr.on('data', (chunk) => output.write(chunk, 'stderr'))

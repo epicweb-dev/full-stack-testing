@@ -1,0 +1,20 @@
+diff --git a/node_modules/vitest/dist/vendor/index.D4nqnQWz.js b/node_modules/vitest/dist/vendor/index.D4nqnQWz.js
+--- a/node_modules/vitest/dist/vendor/index.D4nqnQWz.js
++++ b/node_modules/vitest/dist/vendor/index.D4nqnQWz.js
+@@ -101,7 +101,6 @@
+   "DOMException",
+   "URL",
+   "URLSearchParams",
+-  "EventTarget",
+   "NamedNodeMap",
+   "Node",
+   "Attr",
+@@ -257,8 +256,6 @@
+   "MutationObserver",
+   "MutationRecord",
+   "Headers",
+-  "AbortController",
+-  "AbortSignal",
+   "Uint8Array",
+   "Uint16Array",
+   "Uint32Array",

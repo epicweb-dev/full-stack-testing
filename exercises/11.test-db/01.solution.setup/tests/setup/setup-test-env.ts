@@ -3,12 +3,21 @@ import './db-setup.ts'
 import '#app/utils/env.server.ts'
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach, beforeEach, vi, type MockInstance } from 'vitest'
+import {
+	afterAll,
+	afterEach,
+	beforeAll,
+	beforeEach,
+	vi,
+	type MockInstance,
+} from 'vitest'
 import { server } from '../mocks/index.ts'
 import './custom-matchers.ts'
 
+beforeAll(() => server.listen({ onUnhandledRequest: 'warn' }))
 afterEach(() => server.resetHandlers())
 afterEach(() => cleanup())
+afterAll(() => server.close())
 
 export let consoleError: MockInstance<typeof console.error>
 

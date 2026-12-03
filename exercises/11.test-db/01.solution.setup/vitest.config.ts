@@ -8,6 +8,8 @@ export default defineConfig({
 	css: { postcss: { plugins: [] } },
 	test: {
 		include: ['./app/**/*.test.{ts,tsx}'],
+		// This step shares a database; the next step isolates it per worker.
+		fileParallelism: false,
 		setupFiles: ['./tests/setup/setup-test-env.ts'],
 		restoreMocks: true,
 		coverage: {
